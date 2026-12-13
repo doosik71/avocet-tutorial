@@ -1,0 +1,14 @@
+// Copy-on-write: assignment shares the list until one branch is updated.
+pub fn main() {
+    let original = [10, 20, 30]
+    let mut edited = original
+
+    // `push` updates edited. original keeps its earlier value.
+    edited.push(40)
+
+    println("original length = {original.len}")
+    println("edited length = {edited.len}")
+    println("original last = {original.last() ?? 0}")
+    println("edited last = {edited.last() ?? 0}")
+}
+

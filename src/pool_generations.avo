@@ -1,0 +1,14 @@
+// Reusing a slot advances its generation, so a stale handle cannot name the
+// value that later occupies the same index.
+pub fn main() {
+    let mut pool = Pool.new<str>()
+    let old_value = pool.insert("temporary")
+    let _removed = pool.remove(old_value)
+    let current = pool.insert("current")
+
+    println("same slot = {old_value.index == current.index}")
+    println("old generation = {old_value.generation}")
+    println("new generation = {current.generation}")
+    println("old handle resolves = {pool.get(old_value) != none}")
+    println("new handle resolves = {pool.get(current) != none}")
+}

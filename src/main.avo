@@ -1,0 +1,9 @@
+use string as string
+
+pub fn main() {
+    print(string.answer())
+}
+
+test "avocet_pkg answer" {
+    assert string.answer() == 42
+}

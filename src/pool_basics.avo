@@ -1,0 +1,17 @@
+struct Particle {
+    pub x: f64
+    pub y: f64
+}
+
+// Pools store values in reusable slots. Keep Id<T> handles, not references.
+pub fn main() {
+    let mut particles = Pool.with_capacity<Particle>(8)
+    let p = particles.insert(Particle { x: 1.5, y: 2.0 })
+
+    println("pool size = {particles.len}")
+    println("handle slot = {p.index}, generation = {p.generation}")
+
+    let _removed = particles.remove(p)
+    println("old handle still present = {particles.contains(p)}")
+}
+

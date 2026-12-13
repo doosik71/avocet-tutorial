@@ -1,0 +1,12 @@
+struct Particle {
+    pub x: f64
+    pub y: f64
+}
+
+// Pools store values in reusable slots. Keep Id<T> handles, not references.
+pub fn main() {
+    let mut p = Particle { x: 1.5, y: 2.0 }
+
+    println("{p}")
+    println("x = {p.x}, y = {p.y}")
+}

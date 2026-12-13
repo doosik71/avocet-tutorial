@@ -1,0 +1,10 @@
+// Tuple elements are values too; assignment follows the same CoW rules.
+pub fn main() {
+    let source = ([1, 2], "before")
+    let mut draft = source
+    draft.0.push(3)
+    draft.1 = "after"
+
+    println("source count = {source.0.len}, label = {source.1}")
+    println("draft count = {draft.0.len}, label = {draft.1}")
+}

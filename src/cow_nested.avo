@@ -1,0 +1,15 @@
+struct Settings {
+    pub title: str
+    pub samples: [i64]
+}
+
+// A nested update copies shared containers along the path to the changed item.
+pub fn main() {
+    let first = Settings { title: "run", samples: [3, 5] }
+    let mut second = first
+    second.samples.push(8)
+
+    println("first sample count = {first.samples.len}")
+    println("second sample count = {second.samples.len}")
+}
+

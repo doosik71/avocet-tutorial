@@ -1,0 +1,20 @@
+struct Node {
+    pub name: str
+    pub links: [Id<Node>]
+}
+
+// A pool plus value handles can model cycles without storing references.
+pub fn main() {
+    let mut graph = Pool.new<Node>()
+    let left = graph.insert(Node { name: "left", links: [] })
+    let right = graph.insert(Node { name: "right", links: [] })
+
+    graph.set(left, Node { name: "left", links: [right] })
+    graph.set(right, Node { name: "right", links: [left] })
+
+    let left_node = graph.get(left) ?? return
+    let right_node = graph.get(right) ?? return
+    println("{left_node.name} links to {left_node.links.len} node")
+    println("{right_node.name} links to {right_node.links.len} node")
+}
+

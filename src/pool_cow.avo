@@ -1,0 +1,19 @@
+struct Item {
+    pub label: str
+}
+
+// A copied pool shares its existing identity and entries. Updating one copy
+// preserves the other copy's value, while the pre-copy handle works in both.
+pub fn main() {
+    let mut base = Pool.new<Item>()
+    let item = base.insert(Item { label: "shared start" })
+    let mut branch = base
+
+    branch.set(item, Item { label: "branch only" })
+
+    let base_item = base.get(item) ?? return
+    let branch_item = branch.get(item) ?? return
+    println("base value = {base_item.label}")
+    println("branch value = {branch_item.label}")
+}
+

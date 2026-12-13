@@ -3,9 +3,19 @@ struct Particle {
     pub y: f64
 }
 
-// Pools store values in reusable slots. Keep Id<T> handles, not references.
+trait Display {
+    fn show(self) -> str
+}
+
+impl Display for Particle {
+    fn show(self) -> str {
+        return "Particle(x={self.x}, y={self.y})"
+    }
+}
+
+// A record can be interpolated after implementing Display.
 pub fn main() {
-    let mut p = Particle { x: 1.5, y: 2.0 }
+    let p = Particle { x: 1.5, y: 2.0 }
 
     println("{p}")
     println("x = {p.x}, y = {p.y}")

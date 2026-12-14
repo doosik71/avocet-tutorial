@@ -1,0 +1,27 @@
+fn parse_port(text: str) -> Result<i64, str> {
+    let port = text.parse_int() ?? return Err("Expected an integer")
+    if port < 1 or port > 65535 {
+        return Err("Port must be between 1 and 65535")
+    }
+    return Ok(port)
+}
+
+fn choose_port(setting: str?) -> Result<i64, str> {
+    let text = setting ?? "8080"
+    let port = parse_port(text)?
+    return Ok(port)
+}
+
+fn show_port(setting: str?) {
+    match choose_port(setting) {
+        Ok(port) => println("Port: {port}")
+        Err(message) => println("Invalid setting: {message}")
+    }
+}
+
+pub fn main() {
+    show_port(none)
+    show_port(Some("3000"))
+    show_port(Some("invalid"))
+    show_port(Some("70000"))
+}

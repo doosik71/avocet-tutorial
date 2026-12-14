@@ -1,0 +1,17 @@
+pub fn main() {
+    let mut base = Pool.new<str>()
+    let mut independent = Pool.new<str>()
+    let original = base.insert("original")
+    let _ = independent.insert("independent")
+    let found_in_independent = independent.contains(original)
+    println("Independent pool accepts original ID: {found_in_independent}")
+
+    let mut branch = base
+    let inserted_in_base = base.insert("base value")
+    let inserted_in_branch = branch.insert("branch value")
+    let ids_match = inserted_in_base == inserted_in_branch
+    let base_value = base.get(inserted_in_base) ?? "(missing)"
+    let branch_value = branch.get(inserted_in_base) ?? "(missing)"
+    println("IDs allocated after the split compare equal: {ids_match}")
+    println("Same ID resolves to {base_value} in base and {branch_value} in branch")
+}

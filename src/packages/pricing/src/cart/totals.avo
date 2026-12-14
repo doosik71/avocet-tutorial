@@ -1,0 +1,9 @@
+use internal
+
+fn tax(subtotal_cents: i64) -> i64 {
+    return subtotal_cents * internal.tax_percent() / 100
+}
+
+pub fn total_with_tax(subtotal_cents: i64) -> i64 {
+    return subtotal_cents + tax(subtotal_cents)
+}

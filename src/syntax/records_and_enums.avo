@@ -1,0 +1,24 @@
+struct Reading<T> {
+    label: str
+    value: T
+}
+
+enum Status {
+    Ready
+    Offline(str)
+}
+
+fn describe(status: Status) -> str {
+    return match status {
+        Status.Ready => "ready"
+        Status.Offline(reason) => "offline: {reason}"
+    }
+}
+
+pub fn main() {
+    let temperature = Reading<i64> { label: "Outdoor", value: 21 }
+    let ready = describe(Status.Ready)
+    let offline = describe(Status.Offline("disconnected"))
+    println("{temperature.label}: {temperature.value} ({ready})")
+    println("Backup sensor: {offline}")
+}

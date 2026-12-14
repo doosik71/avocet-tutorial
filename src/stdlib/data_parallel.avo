@@ -1,0 +1,11 @@
+use std.par
+
+pub fn main() {
+    let prices: [f32] = [2.0, 4.0, 8.0]
+    let quantities: [f32] = [3.0, 2.0, 1.0]
+    // The pure kernel can compute each line total independently.
+    let subtotals = par.zip_map(prices, quantities, |price, quantity| price * quantity)
+    let zero: f32 = 0.0
+    let total = subtotals.fold(zero, |sum, subtotal| sum + subtotal)
+    println("Line items: {subtotals.len}, total: {total}")
+}

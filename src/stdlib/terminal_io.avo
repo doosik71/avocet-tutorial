@@ -1,0 +1,22 @@
+use std.env
+use std.io
+
+pub fn main() -> i32 {
+    // Index 0 is the executable path. An optional label follows it.
+    let default_label = env.var("AVOCET_TUTORIAL_LABEL") ?? "Input"
+    let label = env.args().get(1) ?? default_label
+    match io.read_line() {
+        Ok(Some(line)) => {
+            println("{label}: {line}")
+            return 0
+        }
+        Ok(none) => {
+            println("End of input")
+            return 0
+        }
+        Err(error) => {
+            io.eprintln("Could not read stdin: {error.message}")
+            return 1
+        }
+    }
+}

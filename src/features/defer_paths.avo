@@ -1,0 +1,27 @@
+fn read_count(text: str) -> Result<i64, str> {
+    let count = text.parse_int() ?? return Err("Expected an integer")
+    return Ok(count)
+}
+
+fn unpack(text: str, trace: mut [str]) -> Result<i64, str> {
+    defer trace.push("release buffer")
+    defer trace.push("close reader")
+
+    let count = read_count(text)?
+    trace.push("parsed count")
+    return Ok(count)
+}
+
+fn show_trace(text: str) {
+    let mut trace: [str] = []
+    match unpack(text, trace) {
+        Ok(count) => println("Read {count}")
+        Err(error) => println(error)
+    }
+    println(trace.join(" -> "))
+}
+
+pub fn main() {
+    show_trace("7")
+    show_trace("invalid")
+}

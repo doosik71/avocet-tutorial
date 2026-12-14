@@ -1,0 +1,17 @@
+pub fn main() {
+    // Trim CSV fields and keep only the ones that parse as integers.
+    let fields = " 18, 7, invalid, 25, 10 ".split(",").map(|field| field.trim())
+    let mut scores: [i64] = []
+    for field in fields {
+        match field.parse_int() {
+            Some(score) => scores.push(score)
+            none => {}
+        }
+    }
+
+    let passing = scores.filter(|score| score >= 10).sorted()
+    let labels = passing.map(|score| score.to_str()).join(", ")
+    let total = passing.fold(0, |sum, score| sum + score)
+    println("Passing scores: {labels}")
+    println("Count: {passing.len}, total: {total}")
+}

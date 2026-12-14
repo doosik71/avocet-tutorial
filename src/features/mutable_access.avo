@@ -1,0 +1,18 @@
+fn swap_first(left: mut [i64], right: mut [i64]) {
+    if left.len == 0 or right.len == 0 {
+        return
+    }
+    let saved = left[0]
+    left[0] = right[0]
+    right[0] = saved
+}
+
+pub fn main() {
+    let original = [10, 20]
+    let mut draft = original
+    let mut other = [30, 40]
+    swap_first(draft, other)
+    // swap_first(draft, draft)
+    println("Original first: {original[0]}")
+    println("Draft first: {draft[0]}, other first: {other[0]}")
+}

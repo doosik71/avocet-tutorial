@@ -1,0 +1,13 @@
+pub fn main() {
+    let route = ("library", "station")
+    let (start, end) = route
+    let mut stops = [start]
+    stops.push(end)
+
+    let mut fares: {str: i64} = {"library": 1200, "station": 1500}
+    fares["station"] = 1600
+    let station_fare = fares[end]
+
+    println("{start} -> {end}")
+    println("Stops: {stops.len}, station fare: {station_fare}")
+}

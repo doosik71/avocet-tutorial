@@ -14,7 +14,7 @@ pub fn main() {
 
     let left_node = graph.get(left) ?? return
     let right_node = graph.get(right) ?? return
+
     println("{left_node.name} links to {left_node.links.len} node")
     println("{right_node.name} links to {right_node.links.len} node")
 }
-

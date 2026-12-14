@@ -1,0 +1,10 @@
+use pricing
+use pricing.cart.totals
+
+// use pricing.internal
+pub fn main() {
+    let total = totals.total_with_tax(2500)
+    let currency = pricing.currency()
+    println("Total: {total} cents ({currency})")
+    // println(totals.tax(2500))
+}

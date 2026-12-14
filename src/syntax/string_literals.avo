@@ -1,0 +1,11 @@
+pub fn main() {
+    let label = "Temperature"
+    let degrees = 21.5
+    let measurement = label + " (C)"
+    println("{measurement}: {degrees:.2}")
+    println("Literal braces: {{value}}")
+
+    let report = """Daily report
+Status: complete"""
+    println(report)
+}

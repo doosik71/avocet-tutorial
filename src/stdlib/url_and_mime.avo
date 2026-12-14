@@ -1,0 +1,26 @@
+use std.io
+use std.mime
+use std.path
+use std.time
+use std.url
+
+pub fn main() -> i32 {
+    // Parsing a URL and looking up a file extension need no network access.
+    let started = time.now()
+    match url.parse("https://example.com:443/files/guide.PDF?lang=ko") {
+        Ok(address) => {
+            let host = address.host ?? "(no host)"
+            let extension = path.extension(address.path) ?? ""
+            let content_type = mime.from_extension(extension) ?? "application/octet-stream"
+            let elapsed_us = started.elapsed().as_micros()
+            println("Host: {host}, path: {address.path}")
+            println("MIME type: {content_type}")
+            println("Lookup time: {elapsed_us} us")
+            return 0
+        }
+        Err(error) => {
+            io.eprintln("Could not parse URL: {error}")
+            return 1
+        }
+    }
+}

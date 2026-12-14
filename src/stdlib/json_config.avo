@@ -1,0 +1,23 @@
+use std.json
+
+struct Config {
+    name: str
+    port: i64
+    enabled: bool
+}
+
+fn show_config(text: str) {
+    match json.decode<Config>(text) {
+        Ok(config) => {
+            println("{config.name} listens on port {config.port}")
+            let encoded = json.encode(config)
+            println("JSON: {encoded}")
+        }
+        Err(error) => println("JSON error at {error.line}:{error.column}: {error.msg}")
+    }
+}
+
+pub fn main() {
+    show_config("""{{"name":"demo","port":8080,"enabled":true}}""")
+    show_config("""{{"name":"demo","port":"8080","enabled":true}}""")
+}

@@ -7,5 +7,5 @@ lockfile_version = 1
 name = "avocet tutorial"
 version = "0.1.0"
 source = "path:."
-checksum = "sha256:efa6c579e3a55bd1feba1b024a143642eff0a4e7524607e4266f8fa37eeaf8d0"
+checksum = "sha256:e21640bfeffc85b57786fc67f89bbaf0e583ac16d5e4c56264ff6cb3af10af52"
 dependencies = []

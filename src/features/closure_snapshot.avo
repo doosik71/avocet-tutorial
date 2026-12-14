@@ -1,0 +1,16 @@
+fn make_report(scores: [i64]) -> fn() -> str {
+    return || "First score: {scores[0]}, count: {scores.len}"
+}
+
+pub fn main() {
+    let mut scores = [10, 20]
+    let before = make_report(scores)
+    scores[0] = 99
+    scores.push(30)
+    let after = make_report(scores)
+
+    let original = before()
+    let updated = after()
+    println("Before: {original}")
+    println("After: {updated}")
+}

@@ -1,0 +1,21 @@
+use std.io
+use std.process
+
+pub async fn main() -> i32 {
+    // Pass arguments separately, and limit runtime and each captured stream.
+    match await process.run("avocet", ["--version"], none, 5000, 4096) {
+        Ok(child) => {
+            println("Exit code: {child.exit_code}, signal: {child.signal}")
+            println("Captured stdout: {child.stdout.len} bytes")
+            println("Captured stderr: {child.stderr.len} bytes")
+            if child.exit_code == 0 and child.signal == 0 {
+                return 0
+            }
+            return 1
+        }
+        Err(error) => {
+            io.eprintln("Could not run avocet: {error}")
+            return 1
+        }
+    }
+}

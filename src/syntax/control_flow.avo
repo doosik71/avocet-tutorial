@@ -1,0 +1,22 @@
+pub fn main() {
+    let readings = [12, 27, 21, 19]
+    let mut warm_days = 0
+    for reading in readings {
+        if reading >= 20 {
+            warm_days += 1
+        }
+    }
+
+    let summary = if warm_days > 0 {
+        "Warm days recorded"
+    } else {
+        "No warm days"
+    }
+    println("{summary}: {warm_days}")
+
+    let mut remaining = 3
+    while remaining > 0 {
+        println("Countdown: {remaining}")
+        remaining -= 1
+    }
+}

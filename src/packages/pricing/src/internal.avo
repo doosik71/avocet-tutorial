@@ -1,0 +1,4 @@
+// Public within this package. The manifest does not export this module.
+pub fn tax_percent() -> i64 {
+    return 10
+}

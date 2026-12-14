@@ -1,0 +1,3 @@
+pub fn currency() -> str {
+    return "USD"
+}

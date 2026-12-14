@@ -1,0 +1,17 @@
+const BONUS: i64 = 5
+
+fn average(total: i64, count: i64) -> f64 {
+    // Convert before dividing to keep the fractional part.
+    return f64(total) / f64(count)
+}
+
+pub fn main() {
+    let first = 10
+    let second: i64 = 12
+    let mut total = first + second
+    total += BONUS
+
+    let mean = average(total, 2)
+    let above_ten = mean > 10.0
+    println("Total: {total}, average: {mean:.1}, above ten: {above_ten}")
+}

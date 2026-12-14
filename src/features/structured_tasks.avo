@@ -1,0 +1,30 @@
+async fn double_after_pause(value: i64) -> i64 {
+    await task.sleep_ms(5)
+    return value * 2
+}
+
+async fn watch_until_cancelled() -> i64 {
+    defer println("Watcher cleanup")
+    println("Watcher started")
+    while not task.is_cancelled() {
+        await task.sleep_ms(5)
+    }
+    return 0
+}
+
+async fn calculate() -> i64 {
+    return await task.scope(|scope| async {
+        let _watcher = scope.spawn(|| watch_until_cancelled())
+        let first = scope.spawn(|| double_after_pause(10))
+        let second = scope.spawn(|| double_after_pause(11))
+        let left = await first
+        let right = await second
+        scope.cancel()
+        return left + right
+    })
+}
+
+pub async fn main() {
+    let total = await calculate()
+    println("Scope finished: {total}")
+}

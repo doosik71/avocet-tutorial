@@ -1,0 +1,26 @@
+struct Stock {
+    units: i64
+    invariant units >= 0
+}
+
+fn reserve(stock: mut Stock, units: i64) -> i64
+    requires units > 0
+    requires units <= stock.units
+    ensures stock.units == old(stock.units) - units
+    ensures result == stock.units
+{
+    stock.units -= units
+    return stock.units
+}
+
+pub fn main() {
+    let mut stock = Stock { units: 5 }
+    let remaining = reserve(stock, 2)
+    println("Units left: {remaining}")
+}
+
+test "reservation can consume all stock" {
+    let mut stock = Stock { units: 5 }
+    assert reserve(stock, 5) == 0
+    assert stock.units == 0
+}
